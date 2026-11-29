@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aritra Singh | System Administrator</title>
+<meta name="description" content="Aritra Singh, Red Hat Certified System Administrator in Kolkata. Linux servers, AWS, DNS, hosting and migrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)})()</script>
+<style>
+:root{--bg:#0A1220;--panel:#111C30;--panel2:#16243C;--ink:#EAF0F8;--muted:#9AA9BF;--teal:#2DD4BF;--blue:#5B7CFF;--line:#22324D;--hdr:rgba(10,18,32,.88);--btn-ink:#06101C;color-scheme:dark;
+--head:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;--body:'Source Sans 3','Segoe UI',Arial,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+[data-theme=light]{--bg:#F4F7FB;--panel:#FFFFFF;--panel2:#ECF1F8;--ink:#0E1A2B;--muted:#4A586D;--teal:#0A8577;--blue:#3A55E0;--line:#D3DCE9;--hdr:rgba(244,247,251,.9);--btn-ink:#fff;color-scheme:light}
+[data-theme=light] .blob{opacity:.2}[data-theme=light] .b2{opacity:.14}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden;transition:background .3s,color .3s}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);line-height:1.1}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:800;margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:44px;max-width:36em}
+.grad{background:linear-gradient(90deg,var(--teal),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:30}
+
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:var(--hdr);backdrop-filter:blur(10px);border-color:var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:var(--head);font-weight:800;font-size:21px;text-decoration:none}
+nav ul{display:flex;gap:6px;list-style:none;font-size:16px;font-weight:600}
+nav ul a{display:block;padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--muted);transition:.2s}
+nav ul a:hover,nav ul a.on{color:var(--ink);background:var(--panel2)}
+
+.tg{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.tg:hover{border-color:var(--teal);transform:rotate(18deg)}
+.tg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tg .moon{display:none}[data-theme=light] .tg .sun{display:none}[data-theme=light] .tg .moon{display:block}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 70%)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:var(--blue);top:-80px;right:8%}
+.b2{width:360px;height:360px;background:var(--teal);bottom:-100px;left:-60px;animation-delay:-6s;opacity:.3}
+@keyframes float{50%{transform:translate(40px,-30px) scale(1.12)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.hi{font-family:var(--mono);color:var(--teal);font-size:16px;margin-bottom:14px}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:800;letter-spacing:-.025em}
+.role{font-family:var(--head);font-size:clamp(22px,3vw,32px);font-weight:500;margin:18px 0 20px;min-height:1.3em}
+.cursor{display:inline-block;width:3px;height:.9em;background:var(--teal);margin-left:4px;vertical-align:-.05em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{color:var(--muted);max-width:33em}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.btn{display:inline-block;padding:14px 28px;border-radius:10px;font-weight:600;text-decoration:none;font-size:17px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn.p{background:linear-gradient(90deg,var(--teal),var(--blue));color:var(--btn-ink)}
+.btn.p:hover{transform:translateY(-3px);box-shadow:0 10px 30px -8px var(--teal)}
+.btn.g{border:2px solid var(--line);background:var(--panel)}
+.btn.g:hover{border-color:var(--teal);transform:translateY(-3px)}
+.stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap}
+.stat b{display:block;font-family:var(--head);font-size:38px;font-weight:800}
+.stat>span{color:var(--muted);font-size:15px}
+
+.visual{position:relative;max-width:380px;width:100%;justify-self:center;perspective:900px}
+.rw{position:absolute;left:9%;width:82%;aspect-ratio:1;top:2%;-webkit-mask-image:linear-gradient(#000 42%,transparent 62%);mask-image:linear-gradient(#000 42%,transparent 62%)}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--teal),var(--blue),var(--teal));filter:blur(2px);opacity:.75;animation:spin 9s linear infinite}
+.ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.visual::before{content:"";position:absolute;left:12%;width:76%;aspect-ratio:1;top:8%;border-radius:50%;background:radial-gradient(circle,rgba(91,124,255,.55),transparent 68%);filter:blur(24px)}
+.visual img{position:relative;display:block;width:100%;height:auto;transform-style:preserve-3d;transition:transform .15s;filter:drop-shadow(0 16px 24px rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.term{position:relative;margin:-22px auto 0;width:min(340px,94%);z-index:2;background:rgba(10,18,32,.92);border:1px solid #22324D;border-radius:12px;font-family:var(--mono);font-size:13px;line-height:1.7;box-shadow:0 18px 40px -12px #000;animation:bob 6s ease-in-out infinite;backdrop-filter:blur(6px)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.term .tb{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid #22324D}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#FF5F57}
+.term .tb i:nth-child(2){background:#FEBC2E}.term .tb i:nth-child(3){background:#28C840}
+.term pre{padding:12px 14px;height:214px;overflow:hidden;white-space:pre;font:inherit;color:#B4C0D2}
+.term .c{color:#2DD4BF}.term .ok{color:#6EE7A0}
+
+/* sections */
+section{padding:96px 0}
+.alt{background:var(--panel)}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.about p+p{margin-top:16px}.about p{color:var(--muted)}
+.facts{list-style:none;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:8px 24px}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts span:first-child{color:var(--muted)}.facts span:last-child{font-weight:600;text-align:right}
+
+.timeline{list-style:none;position:relative;padding-left:44px}
+.timeline::before,.timeline .fill{content:"";position:absolute;left:9px;top:6px;width:3px;border-radius:2px}
+.timeline::before{bottom:6px;background:var(--line)}
+.timeline .fill{height:0;background:linear-gradient(var(--teal),var(--blue));transition:height .2s}
+.job{position:relative;padding:24px 28px;margin-bottom:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:transform .25s,border-color .25s}
+.job:hover{transform:translateX(6px);border-color:var(--teal)}
+.job::before{content:"";position:absolute;left:-43px;top:30px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.job.now::before{border-color:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.6)}100%{box-shadow:0 0 0 14px transparent}}
+.job h3{font-size:24px;font-weight:700}
+.meta{color:var(--teal);font-size:16px;margin:4px 0 14px}
+.job ul{padding-left:20px;color:var(--muted)}.job li{margin-bottom:6px}
+
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.group{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .25s,border-color .25s}
+.group:hover{transform:translateY(-6px);border-color:var(--blue)}
+.group h3{font-size:20px;margin-bottom:14px}
+.group ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.group li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:16px;transition:.2s}
+.group li:hover{color:var(--teal);border-color:var(--teal)}
+
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.card h3{font-size:22px;margin-bottom:12px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item strong{display:block}.item span{color:var(--muted);font-size:16px}
+.tag{display:inline-block;margin-left:8px;font-size:13px;padding:1px 10px;border-radius:99px;background:rgba(45,212,191,.15);color:var(--teal);font-weight:600}
+
+.cv{text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#12305A,#0E5A63)}
+.cv h2{color:#fff}
+.cv p{max-width:30em;margin:0 auto 28px;color:#CBE3EA}
+.cv .btn{background:#fff;color:#06101C;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(255,255,255,.14)}}
+.links{display:flex;flex-wrap:wrap;gap:14px;list-style:none}
+.links a{display:flex;align-items:center;gap:10px;padding:13px 22px;border:2px solid var(--line);background:var(--panel);border-radius:12px;text-decoration:none;font-weight:600;transition:.25s}
+.links a:hover{transform:translateY(-4px);border-color:var(--teal);color:var(--teal)}
+.links svg{width:20px;height:20px;fill:currentColor}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+#top-btn{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--teal);color:var(--btn-ink);font-size:20px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+#top-btn.show{opacity:1;pointer-events:auto}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+ .hero .wrap,.about,.creds{grid-template-columns:1fr;gap:40px}
+ .visual{max-width:340px}
+ .skills{grid-template-columns:1fr 1fr}nav ul{display:none}
+}
+@media(max-width:560px){.skills{grid-template-columns:1fr}section{padding:68px 0}.stats{gap:24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header id="hd">
+  <div class="wrap"><nav aria-label="Main">
+    <a class="logo" href="#top">Aritra<span class="grad">.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#credentials">Credentials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme" class="tg" type="button" aria-label="Switch to light mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+    </nav></div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap">
+      <div>
+        <p class="hi">Hello, I'm</p>
+        <h1>Aritra <span class="grad">Singh</span></h1>
+        <p class="role"><span id="role">System Administrator</span><span class="cursor"></span></p>
+        <p class="lead">I keep Linux servers, websites and cloud services running smoothly, from hosting and DNS to migrations and daily infrastructure support.</p>
+        <div class="actions">
+          <a class="btn p" href="cv.pdf" download>Download CV</a>
+          <a class="btn g" href="#contact">Get in touch</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b><span data-n="4">0</span>+</b><span>Years in IT</span></div>
+          <div class="stat"><b data-n="3">0</b><span>Companies</span></div>
+          <div class="stat"><b>RHCSA</b><span>Red Hat certified</span></div>
+        </div>
+      </div>
+      <div class="visual" id="vis">
+        <div class="rw"><div class="ring"></div></div>
+        <img src="photo.webp" alt="Portrait of Aritra Singh" width="1000" height="899">
+        <div class="term" aria-hidden="true"><div class="tb"><i></i><i></i><i></i></div><pre id="tp"></pre></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="alt">
+    <div class="wrap about">
+      <div class="rv">
+        <h2>About me</h2>
+        <p>I'm a system administrator based in Kolkata with over four years of experience, moving from desktop and hardware support into Linux servers, cloud and hosting.</p>
+        <p>Day to day I manage Ubuntu servers, configure DNS and file transfer, migrate websites with minimal downtime and look after backups, updates and user access. I'm currently studying for the AWS Solutions Architect Associate exam.</p>
+      </div>
+      <ul class="facts rv" aria-label="Quick facts">
+        <li><span>Location</span><span>Kolkata, India</span></li>
+        <li><span>Current role</span><span>IT Cloud &amp; Support Admin</span></li>
+        <li><span>Certified</span><span>RHCSA</span></li>
+        <li><span>Studying</span><span>AWS Solutions Architect Associate</span></li>
+        <li><span>Languages</span><span>English, Bengali, Hindi</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2 class="rv">Experience</h2>
+      <p class="sub rv">Three roles, each one closer to servers and cloud.</p>
+      <ol class="timeline" id="tl"><span class="fill" id="fill"></span>
+        <li class="job now rv">
+          <h3>IT Cloud &amp; Support Admin</h3>
+          <p class="meta">Sourcedesk Global Pvt Ltd, Kolkata &middot; January 2026 to present</p>
+          <ul>
+            <li>Manage and maintain Ubuntu servers, keeping them stable and performing well.</li>
+            <li>Configure DNS, FTP and SFTP, and manage cPanel and domains, including hosting and email setup.</li>
+            <li>Migrate websites with minimal downtime and troubleshoot server, network and hosting issues.</li>
+            <li>Handle user access, backups, updates and routine maintenance.</li>
+            <li>Create and deploy Docker containers for basic application deployment.</li>
+          </ul>
+        </li>
+        <li class="job rv">
+          <h3>System Admin</h3>
+          <p class="meta">Outright Solutions Pvt Ltd, Kolkata &middot; September 2024 to January 2026</p>
+          <ul>
+            <li>Managed Ubuntu servers and AWS services, including EC2 and S3.</li>
+            <li>Configured FTP/SFTP, managed domains and DNS, and worked on Cloudways, cPanel and WHM.</li>
+            <li>Used Git, GitHub, PuTTY and FileZilla for deployments and server access.</li>
+            <li>Managed CRM and mail systems, and supported hardware installation and system setup.</li>
+          </ul>
+        </li>
+        <li class="job rv">
+          <h3>Systems Executive</h3>
+          <p class="meta">PD Prasad and Sons Pvt Ltd, Kolkata &middot; June 2022 to September 2024</p>
+          <ul>
+            <li>Installed and configured new systems, including OS installation and disk management.</li>
+            <li>Gave remote support to end users for hardware and software issues, including Outlook setup.</li>
+            <li>Managed system hardware, set up CCTV and created digital signatures.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <h2 class="rv">Skills</h2>
+      <p class="sub rv">The tools I use for servers, hosting and support.</p>
+      <div class="skills">
+        <div class="group rv"><h3>Systems</h3><ul><li>Linux</li><li>Ubuntu</li><li>Red Hat</li><li>Disk management</li><li>Backups</li></ul></div>
+        <div class="group rv"><h3>Cloud &amp; containers</h3><ul><li>AWS EC2</li><li>AWS S3</li><li>Docker (basic)</li></ul></div>
+        <div class="group rv"><h3>Web &amp; hosting</h3><ul><li>cPanel</li><li>WHM</li><li>Cloudways</li><li>DNS</li><li>Domains</li><li>Website migration</li></ul></div>
+        <div class="group rv"><h3>Access &amp; transfer</h3><ul><li>FTP</li><li>SFTP</li><li>PuTTY</li><li>FileZilla</li><li>User access</li></ul></div>
+        <div class="group rv"><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>CRM</li><li>Email setup</li></ul></div>
+        <div class="group rv"><h3>IT support</h3><ul><li>Hardware setup</li><li>Asset management</li><li>Remote support</li><li>CCTV</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="credentials">
+    <div class="wrap">
+      <h2 class="rv">Credentials</h2>
+      <p class="sub rv">Certifications and education.</p>
+      <div class="creds">
+        <div class="card rv"><h3>Certifications</h3>
+          <div class="item"><strong>Red Hat Certified System Administrator</strong><span>Red Hat, 2024</span></div>
+          <div class="item"><strong>AWS Certified Solutions Architect – Associate</strong><span>Preparing for the exam</span><span class="tag">In progress</span></div>
+          <div class="item"><strong>Basics of Python</strong><span>Aptech Computer Education</span></div>
+        </div>
+        <div class="card rv"><h3>Education</h3>
+          <div class="item"><strong>B.Sc. Computer Science (Hons.)</strong><span>Sarsuna College, Kolkata</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv" aria-labelledby="cvt">
+    <div class="wrap rv">
+      <h2 id="cvt">Want the full details?</h2>
+      <p>Download my CV as a PDF with all my experience, skills and certifications.</p>
+      <a class="btn" href="cv.pdf" download>Download CV (PDF)</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="rv">Contact</h2>
+      <p class="sub rv">Hiring a system administrator, or have a project in mind? Send me an email or find me on these platforms.</p>
+      <ul class="links rv">
+        <li><a href="mailto:aritrasingh1998@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 3-8 5-8-5V17h16z"/></svg>Email</a></li>
+                <li><a href="https://www.linkedin.com/in/aritra-singh-38b7751b3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM2 9h4v12H2zm7 0h4v1.7C13.700 9.600 15 9 16.600 9 20 9 21 11.200 21 14v7h-4v-6c0-1.500-.3-2.700-1.900-2.700S13 13.500 13 15v6H9z"/></svg>LinkedIn</a></li>
+        <li><a href="https://github.com/aritrasingh10" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.200 19.500c.5.1.7-.2.7-.5v-1.800c-2.800.6-3.400-1.200-3.400-1.200-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.7.4-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.300 4.700-4.600 5 .4.300.7.900.7 1.900v2.700c0 .3.200.6.700.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61554377560077" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.300-1.500 1.600-1.500h1.700V3.400C16.500 3.300 15.500 3.200 14.400 3.200c-2.400 0-4.100 1.500-4.100 4.200v2.400H7.500V13h2.800v8z"/></svg>Facebook</a></li>
+        <li><a href="https://www.instagram.com/1_aritra_0/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>Instagram</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="yr">2026</span> Aritra Singh. Kolkata, India.</div></footer>
+<button id="top-btn" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&uarr;</button>
+
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s){return document.querySelector(s)};
+$('#yr').textContent=new Date().getFullYear();
+var tg=$('#theme'),de=document.documentElement;
+function sync(){tg.setAttribute('aria-label',de.getAttribute('data-theme')==='light'?'Switch to dark mode':'Switch to light mode')}
+sync();tg.addEventListener('click',function(){var n=de.getAttribute('data-theme')==='light'?'dark':'light';de.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}sync()});
+
+/* scroll: progress bar, sticky header, back-to-top, timeline fill, active link */
+var links=[].slice.call(document.querySelectorAll('nav ul a')),secs=links.map(function(a){return $(a.getAttribute('href'))});
+function onScroll(){
+  var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  $('#bar').style.width=(y/h*100)+'%';
+  $('#hd').classList.toggle('solid',y>30);
+  $('#top-btn').classList.toggle('show',y>600);
+  var tl=$('#tl'),r=tl.getBoundingClientRect();
+  $('#fill').style.height=Math.max(0,Math.min(r.height-12,innerHeight*.6-r.top))+'px';
+  var cur=-1;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+/* counters */
+document.querySelectorAll('[data-n]').forEach(function(el){
+  var n=+el.dataset.n;if(rm){el.textContent=n;return}
+  var t0=null;function step(t){t0=t0||t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(step)}
+  setTimeout(function(){requestAnimationFrame(step)},500);
+});
+
+/* rotating roles */
+var roles=['System Administrator','Linux & Cloud Engineer','Hosting & DNS Specialist','Red Hat Certified (RHCSA)'],ri=0,ci=roles[0].length,del=true,rl=$('#role');
+function type(){
+  var w=roles[ri];
+  if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length)del=true}
+  rl.textContent=roles[ri].slice(0,ci);
+  setTimeout(type,del&&ci>=roles[ri].length?1800:del?35:70);
+}
+if(!rm)setTimeout(type,2200);
+
+/* terminal */
+var lines=[['$ whoami','aritra singh'],['$ cat role.txt','System Administrator'],['$ rhcsa --status','certified <span class="ok">[OK]</span>'],['$ uptime','4+ years in IT']],tp=$('#tp');
+function render(done,partial){var h='';for(var i=0;i<done;i++)h+='<span class="c">'+lines[i][0]+'</span>\n'+lines[i][1]+'\n';if(partial!=null)h+='<span class="c">'+partial+'</span><span class="cursor" style="height:1em"></span>';tp.innerHTML=h}
+if(rm){render(lines.length)}else{
+  var li=0,ch=0;(function tick(){
+    if(li>=lines.length){render(lines.length);setTimeout(function(){li=0;ch=0;tick()},4500);return}
+    var cmd=lines[li][0];
+    if(ch<=cmd.length){render(li,cmd.slice(0,ch++));setTimeout(tick,60)}
+    else{li++;ch=0;render(li);setTimeout(tick,450)}
+  })();
+}
+
+/* photo tilt */
+var v=$('#vis'),im=v.querySelector('img');
+if(!rm&&matchMedia('(hover:hover)').matches){
+  v.addEventListener('mousemove',function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.transform='rotateY('+x*10+'deg) rotateX('+-y*8+'deg)'});
+  v.addEventListener('mouseleave',function(){im.style.transform=''});
+}
+})();
+</script>
+</body>
+</html>
